@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta name="description" content="Khojo.hub - Lost and found platform to recover your valuables easily.">
+    <meta name="keywords" content="Lost items, Found items, Khojo hub, Find my phone, Lost wallet, Lost pets">
+    <meta name="author" content="Khojo.Hub Team">
+    <title>KHOJO.HUB - Lost and Found Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>KHOJO<span>.HUB</span></h1>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="report.html">Report Item</a></li>
+                <li><a href="found.html">Found Items</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="login-btn">Login / Register</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Lost Something? <br>We Can Help!</h1>
+                <p>FindIt connects people who have lost items with those who have found them.</p>
+                <div class="hero-buttons">
+                    <a href="report.html" class="btn primary-btn">Report Lost Item</a>
+                    <a href="found.html" class="btn secondary-btn">Report Found Item</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="https://images.pexels.com/photos/753994/pexels-photo-753994.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=" alt="Lost and Found">
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section class="search-section">
+        <div class="container">
+            <div class="search-container">
+                <h2>Find Your Lost Item</h2>
+                <div class="search-form">
+                    <div class="search-field">
+                        <label for="category">Category</label>
+                        <select id="category">
+                            <option value="">All Categories</option>
+                            <option value="electronics">Electronics</option>
+                            <option value="personal-items">Personal Items</option>
+                            <option value="documents">Documents</option>
+                            <option value="jewelry">Jewelry</option>
+                            <option value="clothing">Clothing</option>
+                            <option value="pets">Pets</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                    <div class="search-field">
+                        <label for="location">Location</label>
+                        <input type="text" id="location" placeholder="Enter area or city">
+                    </div>
+                    <div class="search-field">
+                        <label for="search">Keywords</label>
+                        <input type="text" id="search" placeholder="Keys, phone, wallet, etc.">
+                    </div>
+                    <button class="btn primary-btn search-btn">Search</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Recent Items Section -->
+    <section class="items-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Recently Reported Lost Items</h2>
+                <a href="report.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="items-container">
+                <!-- Item 1 -->
+                <div class="item-card">
+                    <div class="item-image">
+                        <img src="https://phandroid.com/wp-content/uploads/2024/05/xperia-1-vi-1.png" alt="Lost Phone">
+                        <div class="item-badge lost">Lost</div>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>iPhone 13 Pro (Black)</h3>
+                            <span class="date">2 hours ago</span>
+                        </div>
+                        <div class="item-details">
+                            <p><i class="fas fa-map-marker-alt"></i> Central Park, New York</p>
+                            <p><i class="fas fa-tag"></i> Electronics</p>
+                        </div>
+                        <p class="item-description">Lost my iPhone while jogging in Central Park around 7 AM. It has a black case with a photo of a dog on the back.</p>
+                        <a href="item-details.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="item-card">
+                    <div class="item-image">
+                        <img src="https://media.gettyimages.com/id/1221195784/video/wallet.jpg?s=640x640&k=20&c=0GJ7DWc59U8hlamKj0XWCB_jQCzqr0CACVdrRRXPQeU=" alt="Lost Wallet">
+                        <div class="item-badge lost">Lost</div>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Brown Leather Wallet</h3>
+                            <span class="date">5 hours ago</span>
+                        </div>
+                        <div class="item-details">
+                            <p><i class="fas fa-map-marker-alt"></i> Main Street Mall</p>
+                            <p><i class="fas fa-tag"></i> Personal Items</p>
+                        </div>
+                        <p class="item-description">Lost my brown leather wallet at the Main Street Mall food court. Contains ID, credit cards, and family photos.</p>
+                        <a href="item-details.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="item-card">
+                    <div class="item-image">
+                        <img src="https://media.istockphoto.com/photos/luxury-car-keys-on-wood-surface-picture-id520333478?k=6&m=520333478&s=612x612&w=0&h=J_n09of5mbGNkaPrxqNlBdvq7CDLZz81qpJLSI26d5c=" alt="Lost Keys">
+                        <div class="item-badge lost">Lost</div>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Car Keys with Red Keychain</h3>
+                            <span class="date">1 day ago</span>
+                        </div>
+                        <div class="item-details">
+                            <p><i class="fas fa-map-marker-alt"></i> City Library</p>
+                            <p><i class="fas fa-tag"></i> Personal Items</p>
+                        </div>
+                        <p class="item-description">Lost my car keys somewhere in or around the City Library. Has a distinctive red panda keychain attached.</p>
+                        <a href="item-details.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Item 4 -->
+                <div class="item-card">
+                    <div class="item-image">
+                        <img src="https://pisces.bbystatic.com/image2/BestBuy_US/images/products/6510/6510531ld.jpg" alt="Lost Backpack">
+                        <div class="item-badge lost">Lost</div>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Black Backpack with Laptop</h3>
+                            <span class="date">2 days ago</span>
+                        </div>
+                        <div class="item-details">
+                            <p><i class="fas fa-map-marker-alt"></i> City Bus #42</p>
+                            <p><i class="fas fa-tag"></i> Electronics</p>
+                        </div>
+                        <p class="item-description">Left my black Jansport backpack on city bus #42. Contains laptop, textbooks, and important notes for exams.</p>
+                        <a href="item-details.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Found Items Preview -->
+    <section class="found-items-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Recently Found Items</h2>
+                <a href="found.html" class="view-all">View All <i class="fas fa-arrow-right"></i></a>
+            </div>
+            <div class="items-container">
+                <!-- Item 1 -->
+                <div class="item-card">
+                    <div class="item-image">
+                        <img src="https://th.bing.com/th/id/OIP.k-Tc1UoOVCp21-UI5sqnlAHaE5?cb=iwp1&rs=1&pid=ImgDetMain" alt="Found Watch">
+                        <div class="item-badge found">Found</div>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Silver Wristwatch</h3>
+                            <span class="date">3 hours ago</span>
+                        </div>
+                        <div class="item-details">
+                            <p><i class="fas fa-map-marker-alt"></i> Downtown Coffee Shop</p>
+                            <p><i class="fas fa-tag"></i> Jewelry</p>
+                        </div>
+                        <p class="item-description">Found a silver wristwatch left at the corner table in Downtown Coffee Shop. Come with identification to claim.</p>
+                        <a href="item-details.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="item-card">
+                    <div class="item-image">
+                        <img src="https://th.bing.com/th/id/OIP.o-iQtdQldXPGYwOr7KngqgHaE8?cb=iwp1&rs=1&pid=ImgDetMain" alt="Found Glasses">
+                        <div class="item-badge found">Found</div>
+                    </div>
+                    <div class="item-content">
+                        <div class="item-header">
+                            <h3>Reading Glasses</h3>
+                            <span class="date">1 day ago</span>
+                        </div>
+                        <div class="item-details">
+                            <p><i class="fas fa-map-marker-alt"></i> Public Park Bench</p>
+                            <p><i class="fas fa-tag"></i> Personal Items</p>
+                        </div>
+                        <p class="item-description">Found a pair of reading glasses on a bench at Johnson Park. Black frames with a small scratch on the left lens.</p>
+                        <a href="item-details.html" class="btn secondary-btn">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <div class="section-header center">
+                <h2>How FindIt Works</h2>
+                <p>We make it easy to report and recover lost items</p>
+            </div>
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Report Your Item</h3>
+                    <p>Create a detailed report of your lost item, including photos and last known location.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-search"></i>
+                    </div>
+                    <h3>Browse Found Items</h3>
+                    <p>Check our database of found items that others have reported to see if yours is there.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <h3>Get Notified</h3>
+                    <p>We'll notify you when someone reports finding an item that matches your description.</p>
+                </div>
+                <div class="step">
+                    <div class="step-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Meet & Recover</h3>
+                    <p>Connect with the finder through our secure messaging and arrange a safe meetup to recover your item.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header center">
+                <h2>Success Stories</h2>
+                <p>Hear from users who have successfully recovered their lost items</p>
+            </div>
+            <div class="testimonials-container">
+                <div class="testimonial">
+                    <div class="testimonial-image">
+                        <img src="https://th.bing.com/th/id/OIP.7SB422EwqMPn6Q1R_jMikQAAAA?cb=iwp1&rs=1&pid=ImgDetMain" alt="User 1">
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"I lost my wallet on the subway and thought it was gone forever. Within 3 hours of posting on FindIt, someone contacted me saying they found it. All my cards and cash were still inside!"</p>
+                        <div class="testimonial-author">
+                            <h4>Rahul Singh</h4>
+                            <p>Delhi, India</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial">
+                    <div class="testimonial-image">
+                        <img src="https://th.bing.com/th/id/OIP.SxumbreZX6WuIp6NUITIqgAAAA?cb=iwp1&rs=1&pid=ImgDetMain" alt="User 2">
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"My dog escaped from our yard during a thunderstorm. I posted his photo on FindIt, and someone in the neighborhood recognized him from the site and contacted me. FindIt helped bring my best friend home!"</p>
+                        <div class="testimonial-author">
+                            <h4>Priya Patel</h4>
+                            <p>Mumbai, India</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-container">
+                <div class="stat">
+                    <div class="stat-number">5,743</div>
+                    <div class="stat-text">Items Found</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">12,890</div>
+                    <div class="stat-text">Active Users</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">72%</div>
+                    <div class="stat-text">Recovery Rate</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">48</div>
+                    <div class="stat-text">Cities Covered</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Lost Something Important?</h2>
+                <p>Don't lose hope! Join Khojo.hub today and increase your chances of recovering your lost items.</p>
+                <div class="cta-buttons">
+                    <a href="report.html" class="btn primary-btn">Report an Item</a>
+                    <a href="login.html" class="btn secondary-btn">Create Account</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h2>KHOJO<span>.HUB</span></h2>
+                    </div>
+                    <p>Khojo.hub is a platform dedicated to helping people recover their lost items and return found items to their rightful owners.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="report.html">Report Lost Item</a></li>
+                        <li><a href="found.html">Report Found Item</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Safety Tips</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Main Street, New Delhi, India</li>
+                        <li><i class="fas fa-phone"></i> +91 8409587703</li>
+                        <li><i class="fas fa-envelope"></i> support@Khojo.hub.com</li>
+                    </ul>
+                    <div class="newsletter">
+                        <h4>Subscribe to our newsletter</h4>
+                        <form class="newsletter-form">
+                            <input type="email" placeholder="Your email address">
+                            <button type="submit"><i class="fas fa-paper-plane"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Khojo.hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

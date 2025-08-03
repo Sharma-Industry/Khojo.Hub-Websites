@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Report an Item - KHOJO.HUB</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <h1>KHOJO<span>.HUB</span></h1>
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="report.html" class="active">Report Item</a></li>
+                <li><a href="found.html">Found Items</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="login.html" class="login-btn">Login / Register</a></li>
+            </ul>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Report Section -->
+    <section class="report-section">
+        <div class="container">
+            <div class="section-header center">
+                <h2>Report an Item</h2>
+                <p>Fill out the form below to report a lost or found item. The more details you provide, the better chance of a successful recovery.</p>
+            </div>
+            
+            <div class="report-container">
+                <div class="report-tabs">
+                    <div class="report-tab active" data-form="lost">I Lost an Item</div>
+                    <div class="report-tab" data-form="found">I Found an Item</div>
+                </div>
+                
+                <div class="report-content">
+                    <!-- Lost Item Form -->
+                    <form id="lostForm" class="report-form active">
+                        <div class="form-section">
+                            <h3 class="section-title">Item Information</h3>
+                            <div class="form-group">
+                                <label for="lostItemName">Item Name/Title*</label>
+                                <input type="text" id="lostItemName" placeholder="e.g., Black Leather Wallet, iPhone 13 Pro, etc." required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="lostCategory">Category*</label>
+                                    <select id="lostCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="electronics">Electronics</option>
+                                        <option value="personal-items">Personal Items</option>
+                                        <option value="documents">Documents</option>
+                                        <option value="jewelry">Jewelry</option>
+                                        <option value="clothing">Clothing</option>
+                                        <option value="pets">Pets</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lostBrand">Brand (if applicable)</label>
+                                    <input type="text" id="lostBrand" placeholder="e.g., Apple, Samsung, Nike, etc.">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lostDescription">Item Description*</label>
+                                <textarea id="lostDescription" placeholder="Provide a detailed description of the item, including color, size, distinguishing features, etc." required></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 class="section-title">Loss Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="lostDate">Date of Loss*</label>
+                                    <input type="date" id="lostDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lostTime">Approximate Time</label>
+                                    <input type="time" id="lostTime">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lostLocation">Location*</label>
+                                <input type="text" id="lostLocation" placeholder="Enter the location where you lost the item" required>
+                                <button type="button" class="get-location-btn" id="lostGetLocation">
+                                    <i class="fas fa-map-marker-alt"></i> Use Current Location
+                                </button>
+                            </div>
+                            <div class="location-map" id="lostLocationMap">
+                                <!-- Map will be loaded here -->
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d184551.90977271215!2d-79.54286178032612!3d43.71837398691728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb90d7c63ba5%3A0x323555502ab4c477!2sToronto%2C%20ON%2C%20Canada!5e0!3m2!1sen!2s!4v1637101892212!5m2!1sen!2s" width="100%" height="100%" frameborder="0" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                            <div class="form-group">
+                                <label for="lostLocationDetails">Additional Location Details</label>
+                                <textarea id="lostLocationDetails" placeholder="Provide any additional details about the location (e.g., inside a restaurant, on a specific bus route, etc.)"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 class="section-title">Item Photos</h3>
+                            <p>Upload photos of your lost item to help others identify it.</p>
+                            <div class="upload-area" id="lostUploadArea">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="upload-text">
+                                    <p>Drag & drop photos here or click to browse</p>
+                                    <p><small>Maximum 5 photos, each up to 5MB (JPG, PNG)</small></p>
+                                </div>
+                                <button type="button" class="upload-btn">Select Photos</button>
+                                <input type="file" id="lostPhotoUpload" style="display: none;" multiple accept="image/*">
+                            </div>
+                            <div class="uploaded-images" id="lostUploadedImages">
+                                <!-- Uploaded images will appear here -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 class="section-title">Contact Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="lostName">Your Name*</label>
+                                    <input type="text" id="lostName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="lostEmail">Email Address*</label>
+                                    <input type="email" id="lostEmail" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="lostPhone">Phone Number*</label>
+                                <input type="tel" id="lostPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Contact Method*</label>
+                                <div class="contact-preferences">
+                                    <div class="contact-preference">
+                                        <input type="checkbox" id="lostContactEmail" name="lostContact" value="email" checked>
+                                        <label for="lostContactEmail">Email</label>
+                                    </div>
+                                    <div class="contact-preference">
+                                        <input type="checkbox" id="lostContactPhone" name="lostContact" value="phone">
+                                        <label for="lostContactPhone">Phone Call</label>
+                                    </div>
+                                    <div class="contact-preference">
+                                        <input type="checkbox" id="lostContactSMS" name="lostContact" value="sms">
+                                        <label for="lostContactSMS">SMS</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="form-group-checkbox">
+                                <input type="checkbox" id="lostOfferReward" name="lostOfferReward">
+                                <label for="lostOfferReward">I would like to offer a reward for the return of this item</label>
+                            </div>
+                            <div class="form-group" id="lostRewardGroup" style="display: none;">
+                                <label for="lostRewardAmount">Reward Amount</label>
+                                <input type="text" id="lostRewardAmount" placeholder="e.g., $50, coffee, etc.">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-checkbox">
+                            <input type="checkbox" id="lostAgreeTerms" required>
+                            <label for="lostAgreeTerms">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></label>
+                        </div>
+                        
+                        <div class="form-submit">
+                            <button type="submit" class="btn primary-btn">Submit Report</button>
+                            <p class="agreement-text">By submitting this report, you agree to our terms of service and privacy policy.</p>
+                        </div>
+                    </form>
+                    
+                    <!-- Found Item Form -->
+                    <form id="foundForm" class="report-form">
+                        <div class="form-section">
+                            <h3 class="section-title">Item Information</h3>
+                            <div class="form-group">
+                                <label for="foundItemName">Item Name/Title*</label>
+                                <input type="text" id="foundItemName" placeholder="e.g., Black Leather Wallet, iPhone 13 Pro, etc." required>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="foundCategory">Category*</label>
+                                    <select id="foundCategory" required>
+                                        <option value="">Select Category</option>
+                                        <option value="electronics">Electronics</option>
+                                        <option value="personal-items">Personal Items</option>
+                                        <option value="documents">Documents</option>
+                                        <option value="jewelry">Jewelry</option>
+                                        <option value="clothing">Clothing</option>
+                                        <option value="pets">Pets</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="foundBrand">Brand (if identifiable)</label>
+                                    <input type="text" id="foundBrand" placeholder="e.g., Apple, Samsung, Nike, etc.">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="foundDescription">Item Description*</label>
+                                <textarea id="foundDescription" placeholder="Provide a detailed description of the item, including color, size, distinguishing features, etc." required></textarea>
+                            </div>
+                            <div class="form-group-checkbox">
+                                <input type="checkbox" id="foundWithholdDetails" name="foundWithholdDetails">
+                                <label for="foundWithholdDetails">Withhold some details for verification purposes (recommended)</label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 class="section-title">Found Details</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="foundDate">Date Found*</label>
+                                    <input type="date" id="foundDate" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="foundTime">Approximate Time</label>
+                                    <input type="time" id="foundTime">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="foundLocation">Location*</label>
+                                <input type="text" id="foundLocation" placeholder="Enter the location where you found the item" required>
+                                <button type="button" class="get-location-btn" id="foundGetLocation">
+                                    <i class="fas fa-map-marker-alt"></i> Use Current Location
+                                </button>
+                            </div>
+                            <div class="location-map" id="foundLocationMap">
+                                <!-- Map will be loaded here -->
+                                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d184551.90977271215!2d-79.54286178032612!3d43.71837398691728!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89d4cb90d7c63ba5%3A0x323555502ab4c477!2sToronto%2C%20ON%2C%20Canada!5e0!3m2!1sen!2s!4v1637101892212!5m2!1sen!2s" width="100%" height="100%" frameborder="0" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+                            </div>
+                            <div class="form-group">
+                                <label for="foundLocationDetails">Additional Location Details</label>
+                                <textarea id="foundLocationDetails" placeholder="Provide any additional details about the location (e.g., inside a restaurant, on a specific bus route, etc.)"></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="foundCurrentLocation">Current Item Location*</label>
+                                <select id="foundCurrentLocation" required>
+                                    <option value="">Select Current Location</option>
+                                    <option value="with-me">With Me</option>
+                                    <option value="turned-in">Turned in to Lost & Found / Police</option>
+                                    <option value="left-in-place">Left Where Found</option>
+                                    <option value="business">Left with Business/Establishment</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group" id="foundCurrentLocationDetails" style="display: none;">
+                                <label for="foundLocationSpecific">Specific Location Details</label>
+                                <textarea id="foundLocationSpecific" placeholder="Please provide specific details about where you left the item (e.g., name of police station, business, etc.)"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 class="section-title">Item Photos</h3>
+                            <p>Upload photos of the found item to help others identify it.</p>
+                            <div class="upload-area" id="foundUploadArea">
+                                <div class="upload-icon">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                </div>
+                                <div class="upload-text">
+                                    <p>Drag & drop photos here or click to browse</p>
+                                    <p><small>Maximum 5 photos, each up to 5MB (JPG, PNG)</small></p>
+                                </div>
+                                <button type="button" class="upload-btn">Select Photos</button>
+                                <input type="file" id="foundPhotoUpload" style="display: none;" multiple accept="image/*">
+                            </div>
+                            <div class="uploaded-images" id="foundUploadedImages">
+                                <!-- Uploaded images will appear here -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-section">
+                            <h3 class="section-title">Contact Information</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="foundName">Your Name*</label>
+                                    <input type="text" id="foundName" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="foundEmail">Email Address*</label>
+                                    <input type="email" id="foundEmail" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="foundPhone">Phone Number*</label>
+                                <input type="tel" id="foundPhone" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Preferred Contact Method*</label>
+                                <div class="contact-preferences">
+                                    <div class="contact-preference">
+                                        <input type="checkbox" id="foundContactEmail" name="foundContact" value="email" checked>
+                                        <label for="foundContactEmail">Email</label>
+                                    </div>
+                                    <div class="contact-preference">
+                                        <input type="checkbox" id="foundContactPhone" name="foundContact" value="phone">
+                                        <label for="foundContactPhone">Phone Call</label>
+                                    </div>
+                                    <div class="contact-preference">
+                                        <input type="checkbox" id="foundContactSMS" name="foundContact" value="sms">
+                                        <label for="foundContactSMS">SMS</label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group-checkbox">
+                            <input type="checkbox" id="foundAgreeTerms" required>
+                            <label for="foundAgreeTerms">I agree to the <a href="#">Terms & Conditions</a> and <a href="#">Privacy Policy</a></label>
+                        </div>
+                        
+                        <div class="form-submit">
+                            <button type="submit" class="btn primary-btn">Submit Report</button>
+                            <p class="agreement-text">By submitting this report, you agree to our terms of service and privacy policy.</p>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">
+                        <h2>KHOJO<span>.HUB</span></h2>
+                    </div>
+                    <p>Khojo.hub is a platform dedicated to helping people recover their lost items and return found items to their rightful owners.</p>
+                    <div class="social-icons">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="report.html">Report Lost Item</a></li>
+                        <li><a href="found.html">Report Found Item</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Help & Support</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Safety Tips</a></li>
+                        <li><a href="#">Support Center</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Main Street, New Delhi, India</li>
+                        <li><i class="fas fa-phone"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> support@Khojo.hub.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Khojo.hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Form switching functionality
+        const reportTabs = document.querySelectorAll('.report-tab');
+        const reportForms = document.querySelectorAll('.report-form');
+        
+        reportTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                // Remove active class from all tabs and forms
+                reportTabs.forEach(tab => tab.classList.remove('active'));
+                reportForms.forEach(form => form.classList.remove('active'));
+                
+                // Add active class to clicked tab and corresponding form
+                tab.classList.add('active');
+                const formId = tab.getAttribute('data-form') + 'Form';
+                document.getElementById(formId).classList.add('active');
+            });
+        });
+        
+        // File Upload Functionality
+        function setupFileUpload(uploadAreaId, fileInputId, previewAreaId) {
+            const uploadArea = document.getElementById(uploadAreaId);
+            const fileInput = document.getElementById(fileInputId);
+            const previewArea = document.getElementById(previewAreaId);
+            
+            if (uploadArea && fileInput && previewArea) {
+                // Trigger file input when upload area is clicked
+                uploadArea.addEventListener('click', () => {
+                    fileInput.click();
+                });
+                
+                // Handle drag and drop
+                uploadArea.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    uploadArea.style.borderColor = 'var(--primary-color)';
+                    uploadArea.style.backgroundColor = 'var(--bg-light)';
+                });
+                
+                uploadArea.addEventListener('dragleave', () => {
+                    uploadArea.style.borderColor = 'var(--border-color)';
+                    uploadArea.style.backgroundColor = 'white';
+                });
+                
+                uploadArea.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    uploadArea.style.borderColor = 'var(--border-color)';
+                    uploadArea.style.backgroundColor = 'white';
+                    
+                    if (e.dataTransfer.files.length) {
+                        fileInput.files = e.dataTransfer.files;
+                        handleFiles(fileInput.files, previewArea);
+                    }
+                });
+                
+                // Handle file selection
+                fileInput.addEventListener('change', () => {
+                    handleFiles(fileInput.files, previewArea);
+                });
+            }
+        }
+        
+        function handleFiles(files, previewArea) {
+            if (files.length > 5) {
+                alert('You can only upload a maximum of 5 files.');
+                return;
+            }
+            
+            // Clear previous previews
+            previewArea.innerHTML = '';
+            
+            // Display file previews
+            for (let i = 0; i < files.length; i++) {
+                const file = files[i];
+                
+                // Validate file type
+                if (!file.type.match('image.*')) {
+                    alert('Only image files are allowed.');
+                    continue;
+                }
+                
+                // Validate file size (5MB max)
+                if (file.size > 5 * 1024 * 1024) {
+                    alert('File size should not exceed 5MB.');
+                    continue;
+                }
+                
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const imgContainer = document.createElement('div');
+                    imgContainer.className = 'uploaded-image';
+                    
+                    const img = document.createElement('img');
+                    img.src = e.target.result;
+                    
+                    const removeBtn = document.createElement('div');
+                    removeBtn.className = 'remove-image';
+                    removeBtn.innerHTML = '<i class="fas fa-times"></i>';
+                    removeBtn.addEventListener('click', function(e) {
+                        e.stopPropagation();
+                        imgContainer.remove();
+                    });
+                    
+                    imgContainer.appendChild(img);
+                    imgContainer.appendChild(removeBtn);
+                    previewArea.appendChild(imgContainer);
+                };
+                
+                reader.readAsDataURL(file);
+            }
+        }
+        
+        // Set up file upload for both forms
+        setupFileUpload('lostUploadArea', 'lostPhotoUpload', 'lostUploadedImages');
+        setupFileUpload('foundUploadArea', 'foundPhotoUpload', 'foundUploadedImages');
+        
+        // Toggle reward field
+        const offerRewardCheckbox = document.getElementById('lostOfferReward');
+        const rewardGroup = document.getElementById('lostRewardGroup');
+        
+        if (offerRewardCheckbox && rewardGroup) {
+            offerRewardCheckbox.addEventListener('change', function() {
+                rewardGroup.style.display = this.checked ? 'block' : 'none';
+            });
+        }
+        
+        // Toggle specific location field
+        const currentLocationSelect = document.getElementById('foundCurrentLocation');
+        const locationDetailsGroup = document.getElementById('foundCurrentLocationDetails');
+        
+        if (currentLocationSelect && locationDetailsGroup) {
+            currentLocationSelect.addEventListener('change', function() {
+                const value = this.value;
+                locationDetailsGroup.style.display = (value === 'turned-in' || value === 'business' || value === 'other') ? 'block' : 'none';
+            });
+        }
+        
+        // Get current location
+        function setupLocationButton(buttonId, inputId) {
+            const getLocationBtn = document.getElementById(buttonId);
+            const locationInput = document.getElementById(inputId);
+            
+            if (getLocationBtn && locationInput) {
+                getLocationBtn.addEventListener('click', function() {
+                    if (navigator.geolocation) {
+                        getLocationBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Getting location...';
+                        navigator.geolocation.getCurrentPosition(
+                            function(position) {
+                                // In a real app, you'd use a geocoding service to get the address
+                                // For this demo, we'll just show the coordinates
+                                const lat = position.coords.latitude;
+                                const lng = position.coords.longitude;
+                                locationInput.value = `Latitude: ${lat.toFixed(6)}, Longitude: ${lng.toFixed(6)}`;
+                                getLocationBtn.innerHTML = '<i class="fas fa-map-marker-alt"></i> Use Current Location';
+                                
+                                // You'd also update the map here
+                                // updateMap(lat, lng);
+                            },
+                            function(error) {
+                                alert(`Error getting location: ${error.message}`);
+                                getLocationBtn.innerHTML = '<i class="fas fa-map-marker-alt"></i> Use Current Location';
+                            }
+                        );
+                    } else {
+                        alert('Geolocation is not supported by your browser.');
+                    }
+                });
+            }
+        }
+        
+        // Set up location buttons for both forms
+        setupLocationButton('lostGetLocation', 'lostLocation');
+        setupLocationButton('foundGetLocation', 'foundLocation');
+        
+        // Form submission
+        const lostForm = document.getElementById('lostForm');
+        const foundForm = document.getElementById('foundForm');
+        
+        if (lostForm) {
+            lostForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Here you would normally validate and submit the form data
+                // For this demo, we'll just show a success message
+                
+                alert('Lost item report submitted successfully! We will notify you if someone reports finding your item.');
+                // window.location.href = 'thank-you.html';
+            });
+        }
+        
+        if (foundForm) {
+            foundForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Here you would normally validate and submit the form data
+                // For this demo, we'll just show a success message
+                
+                alert('Found item report submitted successfully! Thank you for helping someone find their lost item.');
+                // window.location.href = 'thank-you.html';
+            });
+        }
+    </script>
+</body>
+</html>
